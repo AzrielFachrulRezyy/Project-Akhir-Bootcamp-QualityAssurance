@@ -1,6 +1,6 @@
 module.exports = {
   searchByNameValid: {
-    name: "Odis Adalwin",
+    name: "Linda",
   },
 
   searchByNameInvalid: {
@@ -8,10 +8,10 @@ module.exports = {
   },
 
   searchByJobTitle: {
-    jobTitle: "Chief Executive Officer",
+    jobTitle: "QA Engineer",
   },
 
   searchByLocation: {
-    location: "New York Sales Office",
+    location: "Texas R&D",
   },
 };

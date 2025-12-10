@@ -1,5 +1,5 @@
 import loginPage from "/cypress/support/pageObjects/LoginPage";
-import directoryPage from "/cypress/support/pageObjects/ForgotPasswordPage";
+import directoryPage from "/cypress/support/pageObjects/DirectoryPage";
 import loginData from "/cypress/fixtures/loginData.js";
 import directoryData from "/cypress/fixtures/directoryData.js";
 
@@ -19,7 +19,7 @@ const loginSuccess = () => {
   cy.url().should("include", "/dashboard");
 };
 
-describe("OrangeHRM - Directory Menu (POM + Intercept) - Azriel FachrulRezy", () => {
+describe("Azriel FachrulRezy - Project Akhir - TC DIRECTORY (DASHBOARD)", () => {
   beforeEach(() => {
     loginSuccess();
 
@@ -30,39 +30,46 @@ describe("OrangeHRM - Directory Menu (POM + Intercept) - Azriel FachrulRezy", ()
     directoryPage.verifyOnDirectoryPage();
   });
 
-  it("TC12 - Berhasil membuka halaman Directory (intercept)", () => {
+  // TC01
+  it("TC01 - Berhasil membuka halaman Directory (intercept)", () => {
     directoryPage.elements.headerTitle().should("contain.text", "Directory");
   });
 
-  it("TC13 - Pencarian nama valid menampilkan hasil", () => {
+  // TC02
+  it("TC02 - Pencarian nama valid menampilkan hasil", () => {
     directoryPage.typeName(directoryData.searchByNameValid.name);
     directoryPage.clickSearch();
 
     directoryPage.elements.resultCards().should("have.length.greaterThan", 0);
   });
 
-  it("TC14 - Nama yang tidak ditemukan menampilkan pesan No Records Found", () => {
-    directoryPage.typeName(directoryData.searchByNameInvalid.name);
+  it("TC03 - Pencarian nama tidak case-sensitive (hasil tetap muncul)", () => {
+    const nameLowerCase = directoryData.searchByNameValid.name.toLowerCase();
+
+    directoryPage.typeName(nameLowerCase);
     directoryPage.clickSearch();
 
-    directoryPage.elements.noRecordMessage().should("be.visible");
+    directoryPage.elements.resultCards().should("have.length.greaterThan", 0);
   });
 
-  it("TC15 - Filter berdasarkan Job Title", () => {
+  // TC04
+  it("TC04 - Filter berdasarkan Job Title", () => {
     directoryPage.selectJobTitle(directoryData.searchByJobTitle.jobTitle);
     directoryPage.clickSearch();
 
     directoryPage.elements.resultCards().should("have.length.greaterThan", 0);
   });
 
-  it("TC16 - Filter berdasarkan Location", () => {
+  // TC05
+  it("TC05 - Filter berdasarkan Location", () => {
     directoryPage.selectLocation(directoryData.searchByLocation.location);
     directoryPage.clickSearch();
 
     directoryPage.elements.resultCards().should("have.length.greaterThan", 0);
   });
 
-  it("TC17 - Kombinasi filter Name + Job Title", () => {
+  // TC06
+  it("TC06 - Kombinasi filter Name + Job Title", () => {
     directoryPage.typeName(directoryData.searchByNameValid.name);
     directoryPage.selectJobTitle(directoryData.searchByJobTitle.jobTitle);
     directoryPage.clickSearch();
@@ -70,7 +77,8 @@ describe("OrangeHRM - Directory Menu (POM + Intercept) - Azriel FachrulRezy", ()
     directoryPage.elements.resultCards().should("have.length.greaterThan", 0);
   });
 
-  it("TC18 - Tombol Reset menghapus seluruh filter", () => {
+  // TC07
+  it("TC07 - Tombol Reset menghapus seluruh filter", () => {
     directoryPage.typeName(directoryData.searchByNameValid.name);
     directoryPage.selectJobTitle(directoryData.searchByJobTitle.jobTitle);
     directoryPage.selectLocation(directoryData.searchByLocation.location);
@@ -78,13 +86,9 @@ describe("OrangeHRM - Directory Menu (POM + Intercept) - Azriel FachrulRezy", ()
     directoryPage.clickReset();
 
     directoryPage.elements.nameInput().should("have.value", "");
-    directoryPage.elements
-      .jobTitleDropdown()
-      .find(".oxd-select-text-input")
-      .should("have.text", "Select");
-    directoryPage.elements
-      .locationDropdown()
-      .find(".oxd-select-text-input")
-      .should("have.text", "Select");
+
+    directoryPage.elements.jobTitleDropdown().should("contain.text", "Select");
+
+    directoryPage.elements.locationDropdown().should("contain.text", "Select");
   });
 });

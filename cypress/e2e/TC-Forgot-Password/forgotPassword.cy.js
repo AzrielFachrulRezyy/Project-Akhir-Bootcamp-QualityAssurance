@@ -2,7 +2,7 @@ import loginPage from "/cypress/support/pageObjects/LoginPage";
 import forgotPasswordPage from "/cypress/support/pageObjects/ForgotPasswordPage";
 const loginData = require("/cypress/fixtures/loginData");
 
-describe("OrangeHRM - Forgot Password (POM + Intercept) - Azriel FachrulRezy", () => {
+describe("Azriel FachrulRezy - Project Akhir - TC FORGOT PASSWORD", () => {
   beforeEach(() => {
     loginPage.visit();
     loginPage.clickForgotPassword();

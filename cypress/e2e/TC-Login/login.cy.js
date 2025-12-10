@@ -1,7 +1,7 @@
 import loginPage from "/cypress/support/pageObjects/LoginPage";
 import data from "/cypress/fixtures/loginData";
 
-describe("Azriel FachrulRezy - Project Akhir", () => {
+describe("Azriel FachrulRezy - Project Akhir - TC LOGIN", () => {
   beforeEach(() => {
     loginPage.visit();
   });
