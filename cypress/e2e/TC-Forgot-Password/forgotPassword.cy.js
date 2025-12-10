@@ -19,7 +19,7 @@ describe("OrangeHRM - Forgot Password (POM + Intercept) - Azriel FachrulRezy", (
 
   // TC02
   it("TC02 - Reset password dengan username valid (intercept request)", () => {
-    cy.intercept("POST", "**/auth/requestPasswordResetCode").as("resetReq");
+    cy.intercept("GET", "**/auth/sendPasswordReset").as("resetReq");
 
     forgotPasswordPage.typeUsername(loginData.validUser.username);
     forgotPasswordPage.clickReset();
@@ -35,7 +35,7 @@ describe("OrangeHRM - Forgot Password (POM + Intercept) - Azriel FachrulRezy", (
 
   // TC03
   it("TC03 - Reset password gagal – username kosong", () => {
-    forgotPasswordPage.typeUsername("");
+    forgotPasswordPage.elements.usernameInput().clear();
     forgotPasswordPage.clickReset();
 
     forgotPasswordPage.elements
@@ -49,5 +49,29 @@ describe("OrangeHRM - Forgot Password (POM + Intercept) - Azriel FachrulRezy", (
 
     cy.url().should("include", "/auth/login");
     loginPage.elements.loginButton().should("be.visible");
+  });
+
+  // TC05
+  it("TC05 - Placeholder username muncul dengan benar", () => {
+    forgotPasswordPage.elements
+      .usernameInput()
+      .should("have.attr", "placeholder", "Username");
+  });
+
+  // TC06
+  it("TC06 - Tombol Reset Password tampil dan aktif", () => {
+    forgotPasswordPage.elements
+      .resetButton()
+      .should("be.visible")
+      .and("not.be.disabled");
+  });
+
+  // TC07
+  it("TC07 - Validasi minimal input username (cek input special char)", () => {
+    forgotPasswordPage.typeUsername("!@#$%");
+    forgotPasswordPage.clickReset();
+
+    // validasi harus tetap redirect tetapi tidak men-trigger success message
+    cy.url().should("include", "/sendPasswordReset");
   });
 });
